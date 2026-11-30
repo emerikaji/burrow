@@ -14,10 +14,20 @@ import (
 type Type string
 
 const (
-	Blob   Type = "blob"
-	Tree   Type = "tree"
-	Commit Type = "commit"
+	OBJ_COMMIT Type = "commit"
+	OBJ_TREE        = "tree"
+	OBJ_BLOB        = "blob"
+	OBJ_TAG         = "tag"
 )
+
+var TypeTable = map[byte]Type{
+	1: OBJ_COMMIT,
+	2: OBJ_TREE,
+	3: OBJ_BLOB,
+	4: OBJ_TAG,
+}
+
+// ─── Prepare Hash And Payload For Object ─────────────────────────────────────
 
 func Hash(object Type, content []byte) (hash [20]byte, payload []byte) {
 	payload = append([]byte(fmt.Sprintf("%s %d\x00", object, len(content))), content...)
@@ -26,6 +36,8 @@ func Hash(object Type, content []byte) (hash [20]byte, payload []byte) {
 
 	return
 }
+
+// ─── Write Object ────────────────────────────────────────────────────────────
 
 func Write(path string, hash [20]byte, payload []byte) (err error) {
 	hashString := hex.EncodeToString(hash[:])
@@ -74,6 +86,8 @@ func Write(path string, hash [20]byte, payload []byte) (err error) {
 
 	return os.Rename(tmp, object)
 }
+
+// ─── Get Full Contents From Written Object ───────────────────────────────────
 
 func ReadAndUnpack(path string, hash [20]byte) (content []byte, err error) {
 	hashString := hex.EncodeToString(hash[:])

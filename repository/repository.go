@@ -152,7 +152,7 @@ func GatherEntries(s *shared, filePath string) (err error) {
 		return
 	}
 
-	hash, payload := object.Hash(object.Blob, content)
+	hash, payload := object.Hash(object.OBJ_BLOB, content)
 
 	if err = object.Write(s.path, hash, payload); err != nil {
 		return

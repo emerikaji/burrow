@@ -107,7 +107,7 @@ func TestReadTree(t *testing.T) {
 
 	testTreeHash := [20]byte{0xab, 0xcd, 0xef, 0x12, 0x34}
 
-	hash, payload := object.Hash(object.Commit, []byte("tree "+hex.EncodeToString(testTreeHash[:])))
+	hash, payload := object.Hash(object.OBJ_COMMIT, []byte("tree "+hex.EncodeToString(testTreeHash[:])))
 	if err := object.Write(dir, hash, payload); err != nil {
 		t.Fatalf("failed to write object: %v", err)
 	}

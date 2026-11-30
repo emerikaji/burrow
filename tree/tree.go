@@ -182,7 +182,7 @@ func Write(path string, leaves []Subtree) (rootHash [20]byte, err error) {
 	for len(leaves) > 0 {
 		newLeaves := make([]Subtree, 0, len(leaves))
 		for _, s := range leaves {
-			hash, payload := object.Hash(object.Tree, s.Payload())
+			hash, payload := object.Hash(object.OBJ_TREE, s.Payload())
 			s.SetHash(hash)
 
 			if err = object.Write(path, hash, payload); err != nil {

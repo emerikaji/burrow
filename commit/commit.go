@@ -89,7 +89,7 @@ func (m *Metadata) Write(path string) (commitHash [20]byte, err error) {
 	buf.WriteString(fmt.Sprintf("committer %s <%s> %d %s\n", m.Committer.Name, m.Committer.Email, m.Committer.When.Unix(), m.Committer.When.Format("-0700")))
 	buf.WriteString(fmt.Sprintf("\n%s", m.Message))
 
-	hash, payload := object.Hash(object.Commit, buf.Bytes())
+	hash, payload := object.Hash(object.OBJ_COMMIT, buf.Bytes())
 
 	return hash, object.Write(path, hash, payload)
 }
